@@ -1,0 +1,178 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-base-200);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-base-300);
+  background: color-mix(in oklab, var(--color-base-100) 92%, transparent);
+  padding-inline: clamp(1rem, 5vw, 2.5rem);
+  backdrop-filter: blur(12px);
+}
+
+.brand-title {
+  display: grid;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.brand-subtitle {
+  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.workspace {
+  display: grid;
+  gap: 1.5rem;
+  margin-inline: auto;
+  max-width: 72rem;
+  padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1rem, 5vw, 2.5rem);
+}
+
+.intro {
+  max-width: 48rem;
+}
+
+.hero-title {
+  margin-block: 1rem;
+  color: var(--color-base-content);
+  font-size: clamp(3rem, 8vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hero-copy {
+  color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.tool-card,
+.structure-card {
+  border: 1px solid var(--color-base-300);
+  box-shadow: 0 1rem 3rem
+    color-mix(in oklab, var(--color-base-content) 12%, transparent);
+}
+
+.shortcut-row,
+.browser-heading,
+.panel-heading {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shortcut-row {
+  justify-content: flex-start;
+}
+
+.shortcut-label,
+.path-label,
+.browser-path {
+  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+  font-weight: 700;
+}
+
+.shortcut-list,
+.directory-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.path-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(13rem, auto);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.path-control {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.directory-browser {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--color-base-300);
+  background: var(--color-base-200);
+  padding: 1rem;
+}
+
+.project-stats {
+  width: 100%;
+}
+
+.status-alert {
+  min-height: 3rem;
+  padding-block: 0.75rem;
+}
+
+.compact-alert {
+  padding-block: 0.5rem;
+}
+
+.browser-path,
+.file-name,
+.file-facts {
+  overflow-wrap: anywhere;
+}
+
+.structure-tree {
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.tree-group {
+  display: grid;
+  gap: 0.5rem;
+  border-left: 1px solid var(--color-base-300);
+  padding-left: 1rem;
+}
+
+.tree-file {
+  border: 1px solid var(--color-base-300);
+  background: var(--color-base-200);
+  padding: 0.75rem;
+}
+
+.file-name {
+  display: block;
+}
+
+.file-meta,
+.file-facts {
+  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+}
+
+.file-meta {
+  font-size: 0.875rem;
+}
+
+.file-facts {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 760px) {
+  .path-form {
+    grid-template-columns: 1fr;
+  }
+
+  .shortcut-row,
+  .browser-heading,
+  .panel-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-stats {
+    grid-auto-flow: row;
+  }
+}

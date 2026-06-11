@@ -1,4 +1,7 @@
 .vscode/
+node_modules/
+.vite/
+
 # Deno
 # https://deno.com/
 

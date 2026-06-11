@@ -8,7 +8,12 @@ Deno.test("returns html on /", async () => {
   const body = await res.text();
   assertEquals(body.includes("Project file explorer"), true);
   assertEquals(body.includes("project-path"), true);
+  assertEquals(body.includes("scan-button"), true);
   assertEquals(body.includes("directory-list"), true);
+  assertEquals(body.includes("/app/client.ts"), true);
+  assertEquals(body.includes("honox-island"), false);
+  assertEquals(body.includes("<form"), false);
+  assertEquals(body.includes("/assets/index.js"), false);
   assertEquals(body.includes(Deno.cwd()), false);
 });
 
@@ -22,6 +27,16 @@ Deno.test("returns json on /api", async () => {
   const data = await res.json();
   assertEquals(data.message, "Hello, world!");
   assertEquals(typeof data.time, "string");
+});
+
+Deno.test("serves installed daisyUI css", async () => {
+  const res = await handler(
+    new Request("http://localhost/node_modules/daisyui/daisyui.css"),
+  );
+  assertEquals(res.status, 200);
+  assertEquals(res.headers.get("content-type"), "text/css; charset=utf-8");
+  const body = await res.text();
+  assertEquals(body.includes("daisyUI"), true);
 });
 
 Deno.test({

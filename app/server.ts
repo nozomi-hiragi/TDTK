@@ -5,6 +5,8 @@ import { analyzeProjectDirectory } from "./project_structure.ts";
 import * as renderer from "./routes/_renderer.tsx";
 import * as index from "./routes/index.tsx";
 
+const appCssUrl = new URL("./assets/app.css", import.meta.url);
+
 const app = createApp({
   root: "/app/routes",
   RENDERER: {
@@ -22,6 +24,18 @@ app.get("/api", (c) => {
   return c.json({
     message: "Hello, world!",
     time: new Date().toISOString(),
+  });
+});
+
+app.get("/node_modules/daisyui/daisyui.css", async () => {
+  return new Response(await readDaisyUiCss(), {
+    headers: { "content-type": "text/css; charset=utf-8" },
+  });
+});
+
+app.get("/app/assets/app.css", async () => {
+  return new Response(await Deno.readTextFile(appCssUrl), {
+    headers: { "content-type": "text/css; charset=utf-8" },
   });
 });
 
@@ -134,5 +148,19 @@ app.post("/api/project-structure", async (c) => {
     );
   }
 });
+
+async function readDaisyUiCss() {
+  const resolver = (import.meta as unknown as {
+    resolve?: (specifier: string) => string;
+  }).resolve;
+
+  if (resolver) {
+    return await Deno.readTextFile(new URL(resolver("daisyui/daisyui.css")));
+  }
+
+  return await Deno.readTextFile(
+    new URL("../node_modules/daisyui/daisyui.css", import.meta.url),
+  );
+}
 
 export default app;
