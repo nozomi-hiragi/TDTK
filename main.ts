@@ -1,16 +1,7 @@
-export function handler(req: Request): Response {
-  const url = new URL(req.url);
+import app from "./app/server.ts";
 
-  if (url.pathname === "/api") {
-    return Response.json({
-      message: "Hello, world!",
-      time: new Date().toISOString(),
-    });
-  }
-
-  return new Response("<h1>Welcome to Deno!</h1>", {
-    headers: { "content-type": "text/html" },
-  });
+export function handler(req: Request): Response | Promise<Response> {
+  return app.fetch(req);
 }
 
 if (import.meta.main) {
